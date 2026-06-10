@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chinatrendpulse"
+dynamic = ["version"]
+description = "中国热点趋势聚合分析工具 - 跨平台智能研究引擎"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ChinaTrendPulse Team"},
+]
+keywords = ["trend", "analysis", "china", "weibo", "zhihu", "bilibili", "github", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "aiohttp>=3.9.0",
+    "asyncio-throttle>=1.0.2",
+    "beautifulsoup4>=4.12.0",
+    "click>=8.1.0",
+    "feedparser>=6.0.10",
+    "Jinja2>=3.1.0",
+    "markdown>=3.5.0",
+    "python-dateutil>=2.8.2",
+    "PyYAML>=6.0.1",
+    "requests>=2.31.0",
+    "rich>=13.7.0",
+    "zhipuai>=2.1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/blueeagle/ChinaTrendPulse"
+Repository = "https://github.com/blueeagle/ChinaTrendPulse"
+Issues = "https://github.com/blueeagle/ChinaTrendPulse/issues"
+
+[project.scripts]
+chinatrendpulse = "chinatrendpulse.cli:main"
+ctp = "chinatrendpulse.cli:main"
+
+[tool.setuptools_scm]
+write_to = "chinatrendpulse/_version.py"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["chinatrendpulse*"]
+exclude = ["tests*"]

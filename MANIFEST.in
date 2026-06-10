@@ -1,0 +1,11 @@
+include README.md
+include README_zh.md
+include README_zh_TW.md
+include README_ja.md
+include README_ko.md
+include LICENSE
+include requirements.txt
+include config.yaml.example
+recursive-include chinatrendpulse *.py
+recursive-include tests *.py
+recursive-include scripts *.sh *.bat

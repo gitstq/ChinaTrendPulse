@@ -1,0 +1,62 @@
+# ChinaTrendPulse 配置文件示例
+# 复制此文件为 config.yaml 并根据需要修改
+
+# 数据源配置
+sources:
+  weibo:
+    enabled: true
+    weight: 1.2
+    timeout: 30
+    retry_count: 3
+    rate_limit: 1.0
+  
+  zhihu:
+    enabled: true
+    weight: 1.0
+    timeout: 30
+    retry_count: 3
+    rate_limit: 1.0
+  
+  bilibili:
+    enabled: true
+    weight: 0.9
+    timeout: 30
+    retry_count: 3
+    rate_limit: 1.0
+  
+  github:
+    enabled: true
+    weight: 1.1
+    timeout: 30
+    retry_count: 3
+    rate_limit: 1.0
+
+# AI模型配置
+ai:
+  api_key: ""  # GLM API密钥
+  model: "glm-5.1"
+  base_url: "https://open.bigmodel.cn/api/paas/v4/"
+  temperature: 0.7
+  max_tokens: 4096
+  timeout: 60
+
+# 输出配置
+output:
+  format: "markdown"  # markdown, html, json
+  output_dir: "./output"
+  max_items: 50
+  include_summary: true
+  include_details: true
+
+# 评分权重配置
+scoring_weights:
+  engagement: 0.35
+  recency: 0.25
+  source_reliability: 0.20
+  content_quality: 0.20
+
+# 全局配置
+concurrent_requests: 5
+request_timeout: 30
+cache_ttl: 300
+log_level: "INFO"
